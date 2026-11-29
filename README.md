@@ -15,7 +15,7 @@ A **Holehe cookbook** — email presence checks across public services. Second-t
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** Holehe patterns — see the table below.
 
@@ -29,33 +29,41 @@ Practitioners who test whether an email is registered on public services.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - Holehe in the fleet Python environment
 - An email address you own or are authorized to check
 - Python 3.11+
 
-## Patterns (planned)
+## Patterns
 
-**Nothing below exists yet.**
+One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-first-check` | A first presence check and its output |
-| 02 | `02-services` | Service coverage and result interpretation |
-| 03 | `03-output` | Exporting results for triage |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Normalize a Holehe site check result. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 holehe-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 
